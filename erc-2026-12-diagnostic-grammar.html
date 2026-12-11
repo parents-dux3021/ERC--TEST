@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERC 영어독서클럽 진단평가 [문법영역]</title>
+  <style>
+    /* ===== 인쇄 페이지 규격 ===== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 0;
+      background-color: #e5e7eb;
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.75;
+      color: #000000;
+      counter-reset: page-num;
+    }
+
+    /* ===== A4 세로 페이지 컨테이너 (210mm x 297mm) ===== */
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 20px auto;
+      padding: 12mm 13mm 12mm 13mm;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      counter-increment: page-num;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    /* ===== 상단 오른쪽 고정 기관명 ===== */
+    .top-brand {
+      position: absolute;
+      top: 5mm;
+      right: 13mm;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* ===== 상단 시험 헤더 ===== */
+    .exam-header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .exam-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .exam-title {
+      font-size: 15pt;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .exam-subtitle {
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .student-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5pt;
+    }
+
+    .student-right {
+      display: flex;
+      gap: 14px;
+    }
+
+    .student-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .student-blank {
+      display: inline-block;
+      min-width: 32px;
+      border-bottom: 1px solid #000000;
+      height: 14px;
+    }
+
+    .student-blank.name {
+      min-width: 100px;
+    }
+
+    .student-blank.date {
+      min-width: 120px;
+    }
+
+    /* ===== 좌·우 2단 본문 및 중앙 수직 구분선 ===== */
+    .columns {
+      flex: 1;
+      height: 0;
+      min-height: 0;
+      display: block;
+      column-count: 2;
+      column-gap: 12mm;
+      column-fill: auto;
+      position: relative;
+    }
+
+    .columns::before,
+    .columns-grid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 0.5pt;
+      background-color: #000000;
+      transform: translateX(-50%);
+    }
+
+    .columns-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 12mm;
+      position: relative;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 6mm;
+      min-width: 0;
+    }
+
+    .columns-grid .question {
+      margin-bottom: 0;
+    }
+
+    /* ===== 문항 / 제시문 / 답안칸 (단·페이지 잘림 방지) ===== */
+    .question {
+      margin-bottom: 22px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .passage {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      margin: 6px 0 8px 0;
+      background-color: #f9fafb;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .passage-title {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .answer-box {
+      border: 1px solid #000000;
+      min-height: 36px;
+      margin-top: 6px;
+      padding: 6px 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cond-box {
+      border: 1px solid #000000;
+      padding: 5px 8px;
+      margin: 4px 0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 9.8pt;
+      line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cond-label {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===== 문항 보조 요소 ===== */
+    .section-tag {
+      font-weight: 700;
+      font-size: 11pt;
+      border: 1px solid #000000;
+      background-color: #f3f4f6;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .inline-blank {
+      display: inline-block;
+      min-width: 64px;
+      border-bottom: 1px solid #000000;
+      height: 15px;
+      vertical-align: baseline;
+    }
+
+    .inline-blank.wide {
+      min-width: 110px;
+    }
+
+    .inline-blank.full {
+      width: 100%;
+      min-width: 180px;
+    }
+
+    .text-choices-inline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px 8px;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    u {
+      text-underline-offset: 3px;
+    }
+
+    .ans-item {
+      margin-bottom: 7px;
+      font-size: 9.8pt;
+      line-height: 1.55;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* ===== 하단 푸터 (모든 페이지 쪽수 표시) ===== */
+    .page-footer {
+      margin-top: 8px;
+      padding-top: 4px;
+      border-top: 0.5pt solid #888888;
+      text-align: center;
+      font-size: 9pt;
+      color: #000000;
+    }
+
+    .page-number::after {
+      content: "- " counter(page-num) " -";
+    }
+
+    /* ===== 인쇄 전용 스타일 ===== */
+    @media print {
+      body {
+        padding: 0;
+        background-color: #ffffff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== 1페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <header class="exam-header">
+      <div class="exam-title-row">
+        <h1 class="exam-title">ERC 영어독서클럽 진단평가</h1>
+        <span class="exam-subtitle">[문법영역]</span>
+      </div>
+      <div class="student-info">
+        <span class="student-field">date: <span class="student-blank date"></span></span>
+        <div class="student-right">
+          <span class="student-field"><span class="student-blank"></span>학년</span>
+          <span class="student-field">이름 <span class="student-blank name"></span></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="columns-grid">
+      <div class="col">
+        <!-- 01 -->
+        <div class="question">
+          <div class="q-title">01. 다음 중 동명사에 대한 설명으로 알맞은 것을 고르세요.</div>
+          <div>① 동사원형 뒤에 -ed를 붙여서 만든다.</div>
+          <div>② 문장에서 ‘~하는 중이다’라고만 해석한다.</div>
+          <div>③ 동사의 목적어 자리에는 쓸 수 없다.</div>
+          <div>④ ‘~하는 것’이라는 뜻으로 명사처럼 쓰인다.</div>
+          <div>⑤ 동명사가 주어로 오면 뒤에 항상 복수동사를 쓴다.</div>
+        </div>
+
+        <!-- 02 -->
+        <div class="question">
+          <div class="q-title">02. 다음 중 동명사 형태가 바르게 연결되지 않은 것은?</div>
+          <div class="text-choices-inline">
+            <div>① read - reading</div>
+            <div>② write - writing</div>
+            <div>③ run - runing</div>
+            <div>④ study - studying</div>
+            <div>⑤ ride - riding</div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="question">
+          <div class="q-title">03. 다음 ( ) 안에서 어법상 알맞은 말끼리 바르게 짝지어진 것은?</div>
+          <div class="passage">
+            • It is exciting ( to travel / travel ) to other countries.<br />
+            • ( Learn / Learning ) a new language is not easy.
+          </div>
+          <div class="text-choices-inline" style="font-size: 9.8pt;">
+            <div>① to travel - Learn</div>
+            <div>② to travel - Learning</div>
+            <div>③ travel - Learn</div>
+            <div>④ travel - Learning</div>
+            <div>⑤ to travel - To learning</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <!-- 04 -->
+        <div class="question">
+          <div class="q-title">04. 다음 빈칸에 들어갈 be동사가 나머지 넷과 다른 하나는?</div>
+          <div>① Riding a bike <span class="inline-blank"></span> good exercise.</div>
+          <div>② My favorite hobby <span class="inline-blank"></span> collecting stamps.</div>
+          <div>③ Playing board games <span class="inline-blank"></span> very fun.</div>
+          <div>④ Listening to music <span class="inline-blank"></span> relaxing.</div>
+          <div>⑤ The children <span class="inline-blank"></span> playing in the playground now.</div>
+        </div>
+
+        <!-- 05 -->
+        <div class="question">
+          <div class="q-title">05. 다음 밑줄 친 부분의 쓰임이 나머지 넷과 다른 하나는?</div>
+          <div>① Look! The baby is <u>sleeping</u> on the sofa.</div>
+          <div>② My sister is <u>studying</u> math in her room.</div>
+          <div>③ They are <u>building</u> a sandcastle at the beach.</div>
+          <div>④ His favorite activity is <u>hiking</u> in the mountains.</div>
+          <div>⑤ We are <u>waiting</u> for the school bus now.</div>
+        </div>
+
+        <!-- 06 -->
+        <div class="question">
+          <div class="q-title">06. 다음 문장의 밑줄 친 부분과 쓰임이 같은 것은?</div>
+          <div class="passage">
+            <u>Drawing</u> cartoons is my sister’s hobby.
+          </div>
+          <div>① She is <u>washing</u> her hands now.</div>
+          <div>② My hobby is <u>taking</u> pictures.</div>
+          <div>③ I enjoy <u>swimming</u> in the sea.</div>
+          <div>④ <u>Eating</u> vegetables is good for your health.</div>
+          <div>⑤ He is <u>cleaning</u> his bedroom.</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 2페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <main class="columns-grid" style="margin-top: 6mm;">
+      <div class="col">
+        <!-- 07 -->
+        <div class="question">
+          <div class="q-title">07. 다음 문장의 밑줄 친 부분이 문장에서 하는 역할은?</div>
+          <div class="passage">
+            Kate finished <u>cleaning</u> her room before dinner.
+          </div>
+          <div class="text-choices-inline">
+            <div>① 주어</div>
+            <div>② 목적어</div>
+            <div>③ 보어</div>
+            <div>④ 동사</div>
+            <div>⑤ 형용사</div>
+          </div>
+        </div>
+
+        <!-- 08 -->
+        <div class="question">
+          <div class="q-title">08. 다음 중 빈칸에 들어갈 수 있는 동사로 가장 알맞은 것은?</div>
+          <div class="passage">
+            Minho <span class="inline-blank wide"></span> eating vegetables.
+          </div>
+          <div class="text-choices-inline">
+            <div>① wants</div>
+            <div>② hopes</div>
+            <div>③ plans</div>
+            <div>④ hates</div>
+            <div>⑤ decides</div>
+          </div>
+        </div>
+
+        <!-- 09 -->
+        <div class="question">
+          <div class="q-title">09. 다음 중 빈칸에 들어갈 수 없는 동사를 고르세요.</div>
+          <div class="passage">
+            Jenny <span class="inline-blank wide"></span> to travel around Europe.
+          </div>
+          <div class="text-choices-inline">
+            <div>① wishes</div>
+            <div>② needs</div>
+            <div>③ promises</div>
+            <div>④ enjoys</div>
+            <div>⑤ plans</div>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="question">
+          <div class="q-title">10. 다음 빈칸에 들어갈 말로 가장 알맞은 것은?</div>
+          <div class="passage">
+            Do you want <span class="inline-blank wide"></span> a movie tonight?
+          </div>
+          <div class="text-choices-inline">
+            <div>① watch</div>
+            <div>② watches</div>
+            <div>③ watching</div>
+            <div>④ to watch</div>
+            <div>⑤ watched</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <!-- 11 -->
+        <div class="question">
+          <div class="q-title">11. 다음 빈칸에 들어갈 말로 가장 알맞은 것은?</div>
+          <div class="passage">
+            Tom promised <span class="inline-blank"></span> his homework before dinner.
+          </div>
+          <div class="text-choices-inline">
+            <div>① do</div>
+            <div>② does</div>
+            <div>③ doing</div>
+            <div>④ to do</div>
+            <div>⑤ did</div>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="question">
+          <div class="q-title">12. 다음 빈칸에 들어갈 말로 가장 알맞은 것은?</div>
+          <div class="passage">
+            She practiced <span class="inline-blank wide"></span> the violin every afternoon.
+          </div>
+          <div class="text-choices-inline">
+            <div>① play</div>
+            <div>② plays</div>
+            <div>③ playing</div>
+            <div>④ to play</div>
+            <div>⑤ played</div>
+          </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="question">
+          <div class="q-title">13. 다음 빈칸에 들어갈 말로 가장 알맞은 것은?</div>
+          <div class="passage">
+            He gave up <span class="inline-blank wide"></span> late at night.
+          </div>
+          <div class="text-choices-inline">
+            <div>① eat</div>
+            <div>② eating</div>
+            <div>③ to eat</div>
+            <div>④ eats</div>
+            <div>⑤ ate</div>
+          </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="question">
+          <div class="q-title">14. 다음 빈칸에 공통으로 들어갈 알맞은 말은?</div>
+          <div class="passage">
+            • We need a quiet room <span class="inline-blank wide"></span> in.<br />
+            • He went to the library <span class="inline-blank wide"></span> for his exam.
+          </div>
+          <div class="text-choices-inline">
+            <div>① study</div>
+            <div>② to study</div>
+            <div>③ studying</div>
+            <div>④ studied</div>
+            <div>⑤ to studying</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 3페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <main class="columns-grid" style="margin-top: 6mm;">
+      <div class="col">
+        <!-- 15 -->
+        <div class="question">
+          <div class="q-title">15. 다음 빈칸에 들어갈 말이 바르게 짝지어진 것은?</div>
+          <div class="passage">
+            • It is important <span class="inline-blank"></span> breakfast every morning.<br />
+            • She practiced hard <span class="inline-blank"></span> the piano well.
+          </div>
+          <div class="text-choices-inline">
+            <div>① eat - play</div>
+            <div>② to eat - playing</div>
+            <div>③ eating - play</div>
+            <div>④ to eat - to play</div>
+            <div>⑤ eat - to playing</div>
+          </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="question">
+          <div class="q-title">16. 다음 밑줄 친 부분의 쓰임이 나머지와 다른 것은?</div>
+          <div>① I want <u>to drink</u> some cold juice.</div>
+          <div>② It is time <u>to go</u> to bed.</div>
+          <div>③ She plans <u>to visit</u> Jeju Island.</div>
+          <div>④ We decided <u>to clean</u> the classroom.</div>
+          <div>⑤ He likes <u>to play</u> soccer after school.</div>
+        </div>
+
+        <!-- 17 -->
+        <div class="question">
+          <div class="q-title">17. 다음 밑줄 친 부분의 쓰임이 &lt;보기&gt;와 같은 것은?</div>
+          <div class="passage">
+            &lt;보기&gt; I turned on the computer <u>to send</u> an email.
+          </div>
+          <div>① My wish is <u>to be</u> a doctor.</div>
+          <div>② I have a lot of homework <u>to do</u> today.</div>
+          <div>③ She went to the bakery <u>to buy</u> some bread.</div>
+          <div>④ Do you have anything cold <u>to drink</u>?</div>
+          <div>⑤ <u>To learn</u> English is very useful.</div>
+        </div>
+
+        <!-- 18 -->
+        <div class="question">
+          <div class="q-title">18. 다음 빈칸에 to부정사와 동명사가 모두 들어갈 수 있는 문장은?</div>
+          <div>① She gave up <span class="inline-blank"></span> the piano.</div>
+          <div>② I enjoy <span class="inline-blank"></span> with my puppy in the park.</div>
+          <div>③ Mr. Kim wishes <span class="inline-blank"></span> a new car.</div>
+          <div>④ It started <span class="inline-blank"></span> heavily outside.</div>
+          <div>⑤ He quit <span class="inline-blank"></span> fast food for his health.</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <!-- 19 -->
+        <div class="question">
+          <div class="q-title">19. 다음 중 밑줄 친 부분을 동명사로 바꿔 쓸 수 없는 것은?</div>
+          <div>① I like <u>to ride</u> a bicycle.</div>
+          <div>② She loves <u>to bake</u> cookies.</div>
+          <div>③ They began <u>to run</u> toward the gate.</div>
+          <div>④ We hope <u>to see</u> you soon.</div>
+          <div>⑤ He hates <u>to wake up</u> early.</div>
+        </div>
+
+        <!-- 20 -->
+        <div class="question">
+          <div class="q-title">20. 다음 중 어법상 올바른 문장을 고르세요.</div>
+          <div>① It’s time taking a break now.</div>
+          <div>② He wants something warm eat.</div>
+          <div>③ Wear a helmet to ride your bike safely.</div>
+          <div>④ She hurried to catching the morning train.</div>
+          <div>⑤ My plan is to visiting my uncle’s farm.</div>
+        </div>
+
+        <!-- 21 -->
+        <div class="question">
+          <div class="q-title">21. 다음 중 밑줄 친 부분이 어법상 어색한 것은?</div>
+          <div>① Dad gave up <u>smoking</u> last month.</div>
+          <div>② I have no time <u>to watch</u> TV today.</div>
+          <div>③ He avoids <u>to make</u> a mistake.</div>
+          <div>④ She used a pencil <u>to draw</u> a cute cat.</div>
+          <div>⑤ Keep <u>practicing</u>, and you will be better.</div>
+        </div>
+
+        <!-- 22 -->
+        <div class="question">
+          <div class="q-title">22. 다음 중 어법상 어색한 것을 고르세요.</div>
+          <div>① It is dangerous to swim in this river.</div>
+          <div>② Do you have anything to eating?</div>
+          <div>③ I need a warm blanket to cover myself.</div>
+          <div>④ We went to the market to buy fresh fruits.</div>
+          <div>⑤ Her hobby is taking photos of flowers.</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 4페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <main class="columns-grid" style="margin-top: 6mm;">
+      <div class="col">
+        <!-- 23 -->
+        <div class="question">
+          <div class="q-title">23. 다음 우리말을 영어로 바르게 옮긴 것은?</div>
+          <div class="passage">
+            나는 함께 놀 친구가 필요하다.
+          </div>
+          <div>① I need a friend to playing with.</div>
+          <div>② I need a friend to play with.</div>
+          <div>③ I need a friend play with.</div>
+          <div>④ I need a friend played with.</div>
+          <div>⑤ I need a friend to play.</div>
+        </div>
+
+        <!-- 24 -->
+        <div class="question">
+          <div class="q-title">24. 다음 우리말을 영어로 바르게 옮긴 것은?</div>
+          <div class="passage">
+            나는 영화 보는 것을 즐긴다.
+          </div>
+          <div>① I enjoy watch movies.</div>
+          <div>② I enjoy to watch movies.</div>
+          <div>③ I enjoy watching movies.</div>
+          <div>④ I plan watching movies.</div>
+          <div>⑤ I want watching movies.</div>
+        </div>
+
+        <!-- 25 -->
+        <div class="question">
+          <div class="q-title">25. 다음 중 어법상 틀린 문장을 모두 고른 것은?</div>
+          <div class="passage">
+            (a) Playing the guitar is very fun.<br />
+            (b) She promised helping her little brother.<br />
+            (c) He enjoys reading mystery novels.<br />
+            (d) Watching too much TV are bad for your eyes.
+          </div>
+          <div class="text-choices-inline">
+            <div>① (a), (b)</div>
+            <div>② (a), (c)</div>
+            <div>③ (b), (c)</div>
+            <div>④ (b), (d)</div>
+            <div>⑤ (c), (d)</div>
+          </div>
+        </div>
+
+        <!-- 26 -->
+        <div class="question">
+          <div class="q-title">26. 다음 대화의 빈칸 (A), (B)에 들어갈 말이 바르게 짝지어진 것은?</div>
+          <div class="passage">
+            A: What do you plan (A) this weekend?<br />
+            B: I’m going to stay home and finish (B) my book report.
+          </div>
+          <div class="text-choices-inline">
+            <div>① doing - writing</div>
+            <div>② to do - to write</div>
+            <div>③ to do - writing</div>
+            <div>④ doing - to write</div>
+            <div>⑤ do - write</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="section-tag">[주관식: 27번 ~ 42번]</div>
+
+        <!-- 27 -->
+        <div class="question">
+          <div class="q-title">27. 다음 괄호 안에서 어법상 알맞은 것을 고르세요.</div>
+          <div class="passage">
+            Reading science books ( is / are ) very interesting.
+          </div>
+          <div>→ <span class="inline-blank wide"></span></div>
+        </div>
+
+        <!-- 28 -->
+        <div class="question">
+          <div class="q-title">28. 다음 문장의 빈칸에 괄호 안의 단어를 알맞은 형태로 바꿔 쓰세요.</div>
+          <div class="passage">
+            <span class="inline-blank wide"></span> is great exercise for everyone. (swim)
+          </div>
+        </div>
+
+        <!-- 29 -->
+        <div class="question">
+          <div class="q-title">29. 다음 문장에서 밑줄 친 부분이 ‘동명사’인지 ‘현재진행형’인지 쓰세요.</div>
+          <div class="passage">
+            (1) His hobby is <u>collecting</u> comic books.<br />
+            → ( <span class="inline-blank wide"></span> )<br />
+            (2) He is <u>collecting</u> comic books right now.<br />
+            → ( <span class="inline-blank wide"></span> )
+          </div>
+        </div>
+
+        <!-- 30 -->
+        <div class="question">
+          <div class="q-title">30. 다음 문장에서 어법상 틀린 부분을 찾아 바르게 고쳐 쓰세요.</div>
+          <div class="passage">
+            He wore glasses to reading the small letters clearly.
+          </div>
+          <div>• 틀린 부분: <span class="inline-blank wide"></span></div>
+          <div>• 고친 표현: <span class="inline-blank wide"></span></div>
+        </div>
+
+        <!-- 31 -->
+        <div class="question">
+          <div class="q-title">31. 다음 문장에서 어법상 틀린 부분을 찾아 바르게 고쳐 쓰세요.</div>
+          <div class="passage">
+            My brother gave up to play computer games.
+          </div>
+          <div>• 틀린 부분: <span class="inline-blank wide"></span></div>
+          <div>• 고친 표현: <span class="inline-blank wide"></span></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 5페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <main class="columns-grid" style="margin-top: 6mm;">
+      <div class="col">
+        <!-- 32 -->
+        <div class="question">
+          <div class="q-title">32. 다음 빈칸에 괄호 안의 동사를 알맞은 형태로 바꿔 쓰세요.</div>
+          <div class="passage">
+            (1) Would you mind <span class="inline-blank wide"></span> the radio down? (turn)<br />
+            (2) She decided <span class="inline-blank wide"></span> a fashion designer. (become)
+          </div>
+        </div>
+
+        <!-- 33 -->
+        <div class="question">
+          <div class="q-title">33. 다음 문장의 밑줄 친 부분을 같은 뜻의 다른 형태로 바꿔 쓰세요.</div>
+          <div class="passage">
+            I like <u>to listen</u> to pop music.<br />
+            → I like <span class="inline-blank wide"></span> to pop music.
+          </div>
+        </div>
+
+        <!-- 34 -->
+        <div class="question">
+          <div class="q-title">34. 다음 두 문장이 같은 뜻이 되도록 빈칸에 알맞은 말을 쓰세요.</div>
+          <div class="passage">
+            Learning English is very exciting.<br />
+            = <span class="inline-blank"></span> <span class="inline-blank"></span> very exciting to learn English.
+          </div>
+        </div>
+
+        <!-- 35 -->
+        <div class="question">
+          <div class="q-title">35. 다음 글을 읽고 괄호 안의 단어를 알맞은 형태로 빈칸에 쓰세요.</div>
+          <div class="passage">
+            I enjoy (1) <span class="inline-blank"></span> (cook) delicious food. My dream is (2) <span
+              class="inline-blank"></span> (open) my own restaurant in the future. So I am saving money (3) <span
+              class="inline-blank"></span> (get) good cooking tools.
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <!-- 36 -->
+        <div class="question">
+          <div class="q-title">36. 다음 우리말과 같도록 주어진 단어를 바르게 배열하세요. (조건: 문장 첫 시작을 It으로 시작할 것)</div>
+          <div class="passage">
+            일찍 일어나는 것은 쉽지 않다.<br />
+            (it / early / is / to / get / easy / not / up)
+          </div>
+          <div>→ <span class="inline-blank full"></span>.</div>
+        </div>
+
+        <!-- 37 -->
+        <div class="question">
+          <div class="q-title">37. 다음 우리말 뜻에 맞게 괄호 안의 말을 활용하여 문장을 완성하세요. (단어를 반드시 하나 추가할 것)</div>
+          <div class="passage">
+            매일 운동하는 것은 좋다.<br />
+            (it, is, good, exercise, everyday)
+          </div>
+          <div>→ <span class="inline-blank full"></span>.</div>
+        </div>
+
+        <!-- 38 -->
+        <div class="question">
+          <div class="q-title">38. 다음 우리말 뜻에 맞게 괄호 안의 말을 활용하여 문장을 완성하세요. (단어를 반드시 하나 추가할 것)</div>
+          <div class="passage">
+            저녁을 먹을 시간이다.<br />
+            (it, is, time, dinner, have)
+          </div>
+          <div>→ <span class="inline-blank full"></span>.</div>
+        </div>
+
+        <!-- 39 -->
+        <div class="question">
+          <div class="q-title">39. 다음 우리말 뜻에 맞게 괄호 안의 말을 활용하여 문장을 완성하세요. (필요시 단어 추가)</div>
+          <div class="passage">
+            그는 신선한 과일을 사기 위해 시장에 갔다.<br />
+            (went, to the supermarket, fresh fruits, buy)
+          </div>
+          <div>→ He <span class="inline-blank" style="width: 82%;"></span>.</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 6페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <main class="columns-grid" style="margin-top: 6mm;">
+      <div class="col" style="justify-content: flex-start; gap: 18px;">
+        <div class="q-title" style="margin-top: 4px; margin-bottom: 0;">[40~42] 우리말과 일치하도록 주어진 &lt;조건&gt;에 맞게 문장을 완성하시오.
+        </div>
+
+        <!-- 40 (명사적 용법) -->
+        <div class="question">
+          <div class="q-title">40.</div>
+          <div class="cond-box">
+            <span class="cond-label">조건</span>
+            <div>
+              1. a new bike, buy를 이용할 것<br />
+              2. 5단어로 쓸 것
+            </div>
+          </div>
+          <div class="passage">
+            그녀는 새로운 자전거를 사기를 원한다.
+          </div>
+          <div>→ She wants <span class="inline-blank" style="width: 68%;"></span>.</div>
+        </div>
+
+        <!-- 41 (형용사적 용법) -->
+        <div class="question">
+          <div class="q-title">41.</div>
+          <div class="cond-box">
+            <span class="cond-label">조건</span>
+            <div>
+              1. a big cake, share를 이용할 것<br />
+              2. 5단어로 쓸 것
+            </div>
+          </div>
+          <div class="passage">
+            우리는 나눌 큰 케이크가 하나 있다.
+          </div>
+          <div>→ We have <span class="inline-blank" style="width: 72%;"></span>.</div>
+        </div>
+
+        <!-- 42 (동명사) -->
+        <div class="question">
+          <div class="q-title">42.</div>
+          <div class="cond-box">
+            <span class="cond-label">조건</span>
+            <div>
+              1. drink, milk를 이용할 것<br />
+              2. 2단어로 쓸 것
+            </div>
+          </div>
+          <div class="passage">
+            나는 매일 아침 우유 마시는 것을 즐긴다.
+          </div>
+          <div>→ I enjoy <span class="inline-blank" style="width: 45%;"></span> every morning.</div>
+        </div>
+
+        <!-- 시험 종료 안내 박스 -->
+        <div class="question"
+          style="border: 1.5px solid #000000; padding: 10px 12px; text-align: center; font-weight: 700; background-color: #f9fafb; margin-top: 4mm;">
+          수고하셨습니다.
+        </div>
+      </div>
+
+      <div class="col"></div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 정답 및 해설 1페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <header class="exam-header">
+      <div class="exam-title-row">
+        <h1 class="exam-title">ERC 영어독서클럽 진단평가 정답 및 해설</h1>
+        <span class="exam-subtitle">[문법영역]</span>
+      </div>
+    </header>
+
+    <main class="columns">
+      <div class="section-tag">객관식 정답</div>
+      <div class="ans-item"><strong>01. ④</strong> (동명사는 ‘동사원형-ing’ 형태로 ‘~하는 것’이라는 명사 역할을 하며, 주어일 때 단수 취급합니다.)</div>
+      <div class="ans-item"><strong>02. ③</strong> (단모음+단자음으로 끝나는 run은 마지막 자음 n을 한 번 더 쓰고 -ing를 붙여 running이 됩니다.)</div>
+      <div class="ans-item"><strong>03. ②</strong> (가주어 It의 진주어 자리에는 to부정사 to travel, 문장 맨 앞 주어 자리에는 동명사 Learning이
+        알맞습니다.)</div>
+      <div class="ans-item"><strong>04. ⑤</strong> (①~④는 주어가 동명사 또는 단수 명사이므로 is가 들어가고, ⑤는 주어가 복수(The children)이므로 are가
+        들어갑니다.)</div>
+      <div class="ans-item"><strong>05. ④</strong> (④는 ‘등산하는 것’이라는 동명사 보어이고, ①②③⑤는 모두 ‘~하는 중이다’라는 현재진행형입니다.)</div>
+      <div class="ans-item"><strong>06. ④</strong> (&lt;보기&gt;의 Drawing은 문장의 주어 역할입니다. ④ Eating도 주어 역할이며, ①⑤는 현재진행형, ②는
+        보어, ③은 목적어입니다.)</div>
+      <div class="ans-item"><strong>07. ②</strong> (일반동사 finished 뒤에 쓰여 ‘~하는 것을’을 뜻하는 목적어 역할입니다.)</div>
+      <div class="ans-item"><strong>08. ④</strong> (hate는 동명사(eating)를 목적어로 취할 수 있는 동사입니다. 나머지는 to부정사만을 목적어로 취합니다.)
+      </div>
+      <div class="ans-item"><strong>09. ④</strong> (enjoy는 동명사만을 목적어로 취하므로 뒤에 to travel이 올 수 없습니다.)</div>
+      <div class="ans-item"><strong>10. ④</strong> (want는 to부정사를 목적어로 취하는 동사이므로 to watch가 알맞습니다.)</div>
+      <div class="ans-item"><strong>11. ④</strong> (promise는 to부정사를 목적어로 취하므로 to do가 알맞습니다.)
+      </div>
+      <div class="ans-item"><strong>12. ③</strong> (practice는 동명사만을 목적어로 취하므로 playing이 알맞습니다.)</div>
+      <div class="ans-item"><strong>13. ②</strong> (give up은 동명사만을 목적어로 취하므로 eating이 알맞습니다.)</div>
+      <div class="ans-item"><strong>14. ②</strong> (첫 번째는 명사 room을 꾸미는 형용사적 용법, 두 번째는 목적(~하기 위해)을 나타내는 부사적 용법으로 모두 to
+        study가 알맞습니다.)</div>
+      <div class="ans-item"><strong>15. ④</strong> (첫 번째는 진주어 역할을 하는 명사적 용법, 두 번째는 목적을 나타내는 부사적 용법으로 모두 to부정사가 알맞습니다.)
+      </div>
+      <div class="ans-item"><strong>16. ②</strong> (②는 앞의 명사 time을 수식하는 형용사적 용법이고, ①③④⑤는 모두 동사의 목적어로 쓰인 명사적 용법입니다.)
+      </div>
+      <div class="ans-item"><strong>17. ③</strong> (&lt;보기&gt;와 ③은 모두 ‘~하기 위해’라는 목적을 나타내는 부사적 용법입니다. ① 보어, ②④ 형용사적 용법, ⑤
+        주어)</div>
+      <div class="ans-item"><strong>18. ④</strong> (start는 to부정사와 동명사를 모두 목적어로 취할 수 있습니다. ①②⑤는 동명사만, ③은 to부정사만 가능합니다.)
+      </div>
+      <div class="ans-item"><strong>19. ④</strong> (hope는 to부정사만 목적어로 취하므로 동명사로 바꿀 수 없습니다. like, love, begin, hate는 둘 다
+        가능합니다.)</div>
+      <div class="ans-item"><strong>20. ③</strong> (‘안전하게 자전거를 타기 위해’라는 부사적 용법으로 옳은 문장입니다. ① taking → to take, ② eat →
+        to eat, ④ to catching → to catch, ⑤ to visiting → to visit)</div>
+      <div class="ans-item"><strong>21. ③</strong> (avoid는 동명사를 목적어로 취하므로 to make를 making으로 고쳐야 합니다.)</div>
+      <div class="ans-item"><strong>22. ②</strong> (to부정사는 ‘to + 동사원형’ 형태이므로 to eating을 to eat으로 고쳐야 합니다.)</div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+  <!-- ==================== 정답 및 해설 2페이지 ==================== -->
+  <section class="page">
+    <div class="top-brand">ERC 영어독서클럽</div>
+
+    <main class="columns" style="margin-top: 6mm;">
+      <div class="ans-item"><strong>23. ②</strong> (명사 a friend를 뒤에서 꾸며주는 형용사적 용법으로 전치사 with까지 함께 써야 하므로 to play with가
+        알맞습니다.)</div>
+      <div class="ans-item"><strong>24. ③</strong> (enjoy 뒤에는 동명사 형태인 watching이 와야 합니다.)</div>
+      <div class="ans-item"><strong>25. ④</strong> ((b) promise는 to부정사(to help)를 목적어로 취하며, (d) 주어가 동명사(Watching ~)이므로
+        are를 단수동사 is로 고쳐야 합니다.)</div>
+      <div class="ans-item"><strong>26. ③</strong> (plan은 to부정사(to do)를, finish는 동명사(writing)를 목적어로 취합니다.)</div>
+
+      <div class="section-tag" style="margin-top: 10px;">주관식 정답</div>
+      <div class="ans-item"><strong>27. is</strong> (동명사 주어는 3인칭 단수 취급합니다.)</div>
+      <div class="ans-item"><strong>28. Swimming</strong> (단모음+단자음으로 끝나는 swim은 m을 한 번 더 쓰고 -ing를 붙이며, 문장 맨 앞이므로 대문자로
+        씁니다.)</div>
+      <div class="ans-item"><strong>29.</strong> (1) 동명사 / (2) 현재진행형</div>
+      <div class="ans-item"><strong>30.</strong> 틀린 부분: to reading → 고친 표현: to read (‘to + 동사원형’ 형태를 써야 합니다.)</div>
+      <div class="ans-item"><strong>31.</strong> 틀린 부분: to play → 고친 표현: playing (give up은 동명사를 목적어로 취합니다.)</div>
+      <div class="ans-item"><strong>32.</strong> (1) turning / (2) to become (mind는 동명사, decide는 to부정사를 목적어로 취합니다.)
+      </div>
+      <div class="ans-item"><strong>33. listening</strong> (like는 to부정사와 동명사를 모두 목적어로 쓸 수 있습니다.)</div>
+      <div class="ans-item"><strong>34. It is</strong> (주어 자리의 동명사는 ‘가주어 It ~ 진주어 to부정사’ 구문으로 바꿀 수 있습니다.)</div>
+      <div class="ans-item"><strong>35.</strong> (1) cooking / (2) to open / (3) to get (enjoy 뒤에는 동명사, 주격 보어 자리 및 목적의
+        부사적 용법에는 to부정사가 알맞습니다.)</div>
+      <div class="ans-item"><strong>36.</strong> It is not easy to get up early.</div>
+      <div class="ans-item"><strong>37.</strong> It is good to exercise everyday. (또는 It's good to exercise everyday.)
+      </div>
+      <div class="ans-item"><strong>38.</strong> It is time to have dinner. (또는 It's time to have dinner.)</div>
+      <div class="ans-item"><strong>39.</strong> He went to the supermarket to buy fresh fruits.</div>
+      <div class="ans-item"><strong>40.</strong> to buy a new bike (명사적 용법: want의 목적어로 to부정사가 옵니다.)</div>
+      <div class="ans-item"><strong>41.</strong> a big cake to share (형용사적 용법: 명사 a big cake를 뒤에서 꾸며줍니다.)</div>
+      <div class="ans-item"><strong>42.</strong> drinking milk (동명사: enjoy는 동명사만을 목적어로 취합니다.)</div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-number"></span>
+    </footer>
+  </section>
+
+</body>
+
+</html>
